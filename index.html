@@ -118,60 +118,37 @@
             transition: background-color 0.25s ease;
         }
 
-        .accent-fill {
-            background-color: var(--accent-hex);
-            color: #071015;
-        }
-        .accent-fill:hover {
-            background-color: var(--accent-hover);
-        }
-
+        .accent-fill { background-color: var(--accent-hex); color: #071015; }
+        .accent-fill:hover { background-color: var(--accent-hover); }
         .pawn-accent { fill: var(--pawn-primary); }
         .pawn-secondary { stroke: var(--pawn-secondary); }
         .pawn-tip { fill: var(--pawn-tip); }
 
         #splash-screen {
-            position: fixed;
-            inset: 0;
-            z-index: 95;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
+            position: fixed; inset: 0; z-index: 95;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
             background-color: var(--bg-base);
             background-image:
-                var(--bg-layer1),
-                var(--bg-layer2),
+                var(--bg-layer1), var(--bg-layer2),
                 linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
             background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
             transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s;
         }
 
-        #splash-screen.splash-hide {
-            opacity: 0;
-            transform: scale(1.04);
-            visibility: hidden;
-            pointer-events: none;
-        }
+        #splash-screen.splash-hide { opacity: 0; transform: scale(1.04); visibility: hidden; pointer-events: none; }
 
         @keyframes pawnEntrance {
             0% { opacity: 0; transform: scale(0.84) translateY(12px); }
             65% { opacity: 1; transform: scale(1.03) translateY(0); }
             100% { opacity: 1; transform: scale(1) translateY(0); }
         }
-
         @keyframes flameFlicker {
             0%, 100% { transform: scale(1) skewX(0deg); opacity: 0.94; }
             35% { transform: scale(1.05, 1.08) skewX(-2deg); opacity: 1; }
             70% { transform: scale(0.97, 0.95) skewX(1.5deg); opacity: 0.86; }
         }
-
-        @keyframes progressFill {
-            0% { width: 0%; }
-            100% { width: 100%; }
-        }
-
+        @keyframes progressFill { 0% { width: 0%; } 100% { width: 100%; } }
         @keyframes pawnDrillBob {
             0%, 100% { transform: translateY(0px) rotate(-3deg); }
             50% { transform: translateY(-4px) rotate(4deg); }
@@ -184,172 +161,80 @@
 
         .aurora-text {
             background: linear-gradient(90deg, var(--accent-hex) 0%, var(--pawn-secondary) 55%, #e9d5ff 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+            -webkit-background-clip: text; background-clip: text; color: transparent;
         }
 
         .glass-pill {
             background: rgba(15, 23, 34, 0.72);
-            backdrop-filter: blur(22px) saturate(165%);
-            -webkit-backdrop-filter: blur(22px) saturate(165%);
+            backdrop-filter: blur(22px) saturate(165%); -webkit-backdrop-filter: blur(22px) saturate(165%);
             border: 1px solid rgba(255, 255, 255, 0.14);
-            box-shadow:
-                0 18px 40px -14px rgba(0, 0, 0, 0.78),
-                0 0 36px -12px var(--aurora-cyan),
-                inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+            box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.78), 0 0 36px -12px var(--aurora-cyan), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
         }
-
         .glass {
             background: var(--glass-bg);
-            backdrop-filter: blur(20px) saturate(155%);
-            -webkit-backdrop-filter: blur(20px) saturate(155%);
+            backdrop-filter: blur(20px) saturate(155%); -webkit-backdrop-filter: blur(20px) saturate(155%);
             border: 1px solid var(--glass-border);
-            box-shadow:
-                0 22px 46px -16px rgba(0, 0, 0, 0.72),
-                inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+            box-shadow: 0 22px 46px -16px rgba(0, 0, 0, 0.72), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
         }
-
         .glass-card {
             background: var(--glass-bg-card);
-            backdrop-filter: blur(18px) saturate(150%);
-            -webkit-backdrop-filter: blur(18px) saturate(150%);
+            backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%);
             border: 1px solid rgba(255, 255, 255, 0.11);
-            box-shadow:
-                0 14px 32px -12px rgba(0, 0, 0, 0.65),
-                inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+            box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
             transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
         }
-
         .glass-card:hover {
-            transform: translateY(-2px);
-            background: rgba(20, 32, 48, 0.76);
+            transform: translateY(-2px); background: rgba(20, 32, 48, 0.76);
             border-color: var(--glass-border-hover);
-            box-shadow:
-                0 18px 36px -12px rgba(0, 0, 0, 0.82),
-                0 0 22px -8px var(--aurora-cyan);
+            box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.82), 0 0 22px -8px var(--aurora-cyan);
         }
-
         .glass-btn {
             background: rgba(15, 23, 34, 0.58);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.13);
             box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
             transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, color 0.15s ease;
         }
-
-        .glass-btn:hover:not(:disabled) {
-            background: rgba(25, 39, 58, 0.75);
-            border-color: var(--glass-border-hover);
-            color: #ffffff;
-        }
-
+        .glass-btn:hover:not(:disabled) { background: rgba(25, 39, 58, 0.75); border-color: var(--glass-border-hover); color: #ffffff; }
         .glass-btn:active:not(:disabled) { transform: scale(0.96); }
-
-        .glass-btn-active {
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid var(--accent-hex);
-            color: #ffffff;
-        }
-
+        .glass-btn-active { background: rgba(255, 255, 255, 0.12); border: 1px solid var(--accent-hex); color: #ffffff; }
         .glass-input {
             background: rgba(7, 11, 15, 0.58);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.12);
             transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
         }
-
         .glass-input:focus {
-            outline: none;
-            background: rgba(11, 18, 28, 0.78);
-            border-color: var(--accent-hex);
-            box-shadow: 0 0 0 3px var(--aurora-cyan);
+            outline: none; background: rgba(11, 18, 28, 0.78);
+            border-color: var(--accent-hex); box-shadow: 0 0 0 3px var(--aurora-cyan);
         }
 
-        .board-stage {
-            width: 100%;
-            max-width: min(100%, 460px, calc(100dvh - 220px));
-        }
-
+        .board-stage { width: 100%; max-width: min(100%, 460px, calc(100dvh - 220px)); }
         .chess-board {
-            display: grid;
-            grid-template-columns: repeat(8, 1fr);
-            grid-template-rows: repeat(8, 1fr);
-            aspect-ratio: 1 / 1;
-            width: 100%;
-            box-shadow:
-                0 26px 56px -14px rgba(0, 0, 0, 0.88),
-                0 0 34px -12px var(--aurora-cyan),
-                0 0 0 1px rgba(255, 255, 255, 0.16);
-            border: 6px solid rgba(17, 25, 37, 0.88);
-            border-radius: 14px;
-            overflow: hidden;
-            touch-action: none;
+            display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr);
+            aspect-ratio: 1 / 1; width: 100%;
+            box-shadow: 0 26px 56px -14px rgba(0, 0, 0, 0.88), 0 0 34px -12px var(--aurora-cyan), 0 0 0 1px rgba(255, 255, 255, 0.16);
+            border: 6px solid rgba(17, 25, 37, 0.88); border-radius: 14px; overflow: hidden; touch-action: none;
         }
-
         .mini-board {
-            display: grid;
-            grid-template-columns: repeat(8, 1fr);
-            grid-template-rows: repeat(8, 1fr);
-            aspect-ratio: 1 / 1;
-            width: min(100%, 330px);
-            border: 5px solid rgba(17, 25, 37, 0.9);
-            border-radius: 12px;
-            overflow: hidden;
-            touch-action: none;
+            display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr);
+            aspect-ratio: 1 / 1; width: min(100%, 330px);
+            border: 5px solid rgba(17, 25, 37, 0.9); border-radius: 12px; overflow: hidden; touch-action: none;
             box-shadow: 0 18px 36px -10px rgba(0, 0, 0, 0.85);
         }
 
         .square-light { background-color: var(--sq-light); color: var(--sq-light-text); }
         .square-dark { background-color: var(--sq-dark); color: var(--sq-dark-text); }
-
-        .square {
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-            transition: background-color 0.12s ease;
-        }
-
+        .square { position: relative; display: flex; justify-content: center; align-items: center; cursor: pointer; transition: background-color 0.12s ease; }
         .square.selected { background-color: rgba(52, 211, 153, 0.46) !important; }
         .square.last-move-light { background-color: rgba(153, 246, 228, 0.84) !important; }
         .square.last-move-dark { background-color: rgba(52, 211, 153, 0.50) !important; }
-        .square.in-check {
-            background: radial-gradient(ellipse at center, rgba(255, 0, 0, 0.92) 0%, rgba(231, 0, 0, 0.62) 45%, rgba(169, 0, 0, 0) 80%) !important;
-        }
+        .square.in-check { background: radial-gradient(ellipse at center, rgba(255, 0, 0, 0.92) 0%, rgba(231, 0, 0, 0.62) 45%, rgba(169, 0, 0, 0) 80%) !important; }
         .square.drag-over { box-shadow: inset 0 0 0 3px var(--accent-hex); }
 
-        .move-dot {
-            position: absolute;
-            width: 28%;
-            height: 28%;
-            background-color: rgba(16, 185, 129, 0.62);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 5;
-        }
-
-        .capture-ring {
-            position: absolute;
-            width: 85%;
-            height: 85%;
-            border: 5px solid rgba(16, 185, 129, 0.68);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 5;
-        }
-
-        .piece {
-            width: 88%;
-            height: 88%;
-            z-index: 10;
-            pointer-events: none;
-            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
-            transition: transform 0.08s ease;
-        }
+        .move-dot { position: absolute; width: 28%; height: 28%; background-color: rgba(16, 185, 129, 0.62); border-radius: 50%; pointer-events: none; z-index: 5; }
+        .capture-ring { position: absolute; width: 85%; height: 85%; border: 5px solid rgba(16, 185, 129, 0.68); border-radius: 50%; pointer-events: none; z-index: 5; }
+        .piece { width: 88%; height: 88%; z-index: 10; pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35)); transition: transform 0.08s ease; }
 
         body[data-piece-style="classic"] .piece { width: 88%; height: 88%; }
         body[data-piece-style="bold"] .piece { width: 93%; height: 93%; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.65)); }
@@ -360,35 +245,10 @@
 
         .square:hover .piece { transform: scale(1.04); }
         .piece.ghost { opacity: 0.35; transform: none !important; }
+        .dragging-piece { position: fixed; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%) scale(1.15); filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.6)); will-change: left, top; }
 
-        .dragging-piece {
-            position: fixed;
-            pointer-events: none;
-            z-index: 9999;
-            transform: translate(-50%, -50%) scale(1.15);
-            filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.6));
-            will-change: left, top;
-        }
-
-        .coord-file {
-            position: absolute;
-            bottom: 2px;
-            right: 4px;
-            font-size: 0.65rem;
-            font-weight: 700;
-            pointer-events: none;
-            line-height: 1;
-        }
-
-        .coord-rank {
-            position: absolute;
-            top: 2px;
-            left: 3px;
-            font-size: 0.65rem;
-            font-weight: 700;
-            pointer-events: none;
-            line-height: 1;
-        }
+        .coord-file { position: absolute; bottom: 2px; right: 4px; font-size: 0.65rem; font-weight: 700; pointer-events: none; line-height: 1; }
+        .coord-rank { position: absolute; top: 2px; left: 3px; font-size: 0.65rem; font-weight: 700; pointer-events: none; line-height: 1; }
 
         .custom-scroll::-webkit-scrollbar { width: 6px; }
         .custom-scroll::-webkit-scrollbar-track { background: rgba(15, 23, 34, 0.35); border-radius: 999px; }
@@ -398,9 +258,7 @@
 </head>
 <body data-theme="aurora" data-piece-style="classic" class="min-h-dvh lg:h-dvh lg:overflow-hidden flex flex-col">
 
-    <!-- ==========================================
-         THEME-ADAPTED SPLASH SCREEN
-         ========================================== -->
+    <!-- SPLASH SCREEN -->
     <div id="splash-screen">
         <div class="splash-pawn-wrap flex flex-col items-center gap-4 px-6">
             <div class="relative w-36 h-36 sm:w-44 sm:h-44 flex items-center justify-center">
@@ -428,7 +286,6 @@
         </div>
     </div>
 
-    <!-- Reusable Looping Pawn Artwork Template -->
     <template id="looping-pawn-tpl">
         <div class="flex flex-col items-center justify-center py-3 select-none pointer-events-none">
             <div class="relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center">
@@ -447,7 +304,6 @@
         </div>
     </template>
 
-    <!-- Reusable Small Pawn Icon SVG for Drill Button -->
     <template id="mini-pawn-icon-tpl">
         <svg viewBox="0 0 140 140" class="w-8 h-8 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M47 40 C42 25, 51 16, 57 25 C59 12, 70 7, 71 21 C76 10, 86 14, 83 27 C90 20, 97 30, 92 41 Z" class="pawn-accent"/>
@@ -459,9 +315,7 @@
         </svg>
     </template>
 
-    <!-- ==========================================
-         FLOATING NAVBAR
-         ========================================== -->
+    <!-- FLOATING NAVBAR -->
     <header class="shrink-0 pt-2.5 px-2.5 sm:px-6 xl:px-10 z-40">
         <nav class="w-full max-w-6xl xl:max-w-[1480px] mx-auto glass-pill rounded-2xl sm:rounded-full px-3 sm:px-6 h-13 sm:h-15 py-1.5 flex items-center justify-between gap-2 sm:gap-3 border-b-2 border-b-white/15 overflow-visible">
             <a id="brand-home-link" href="#repertoire" title="Return to Repertoire Home"
@@ -494,7 +348,6 @@
                     </button>
                 </div>
 
-                <!-- Gear Settings Dropdown (Sound, Theme, Pieces) -->
                 <div class="relative shrink-0" id="gear-menu-wrapper">
                     <button id="btn-gear-toggle" type="button"
                         class="glass-btn w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-slate-200 hover:text-white cursor-pointer shrink-0"
@@ -527,15 +380,13 @@
         </nav>
     </header>
 
-    <!-- ==========================================
-         VIEW 1: REPERTOIRE (GROUPS & STANDALONE LINES)
-         ========================================== -->
+    <!-- VIEW 1: REPERTOIRE -->
     <main id="view-repertoire" class="flex-1 min-h-0 w-full max-w-6xl xl:max-w-[1480px] mx-auto px-3 sm:px-6 xl:px-10 py-3.5 flex flex-col gap-3.5 overflow-y-auto lg:overflow-hidden custom-scroll">
         <div class="glass rounded-2xl p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 shrink-0">
             <div class="flex flex-col gap-0.5 max-w-3xl">
                 <div class="inline-flex items-center gap-2 self-start text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-slate-200">
                     <span class="w-1.5 h-1.5 rounded-full" style="background: var(--accent-hex);"></span>
-                    <span id="repertoire-session-caption">G.E.A.R · Local Storage Repertoire</span>
+                    <span id="repertoire-session-caption">G.E.A.R · Repertoire Lab</span>
                 </div>
                 <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white leading-tight">
                     Your chess repertoire, <span class="aurora-text">structured and ready</span>
@@ -575,9 +426,7 @@
         <div id="repertoire-container" class="flex-1 min-h-0 overflow-y-auto custom-scroll py-2 px-1 flex flex-col gap-5"></div>
     </main>
 
-    <!-- ==========================================
-         VIEW 2: 3-BLOCK BOARD WORKSPACE
-         ========================================== -->
+    <!-- VIEW 2: BOARD WORKSPACE -->
     <main id="view-board" class="hidden flex-1 min-h-0 w-full max-w-6xl xl:max-w-[1480px] mx-auto px-3 sm:px-6 xl:px-10 py-2.5 grid-cols-1 lg:grid-cols-[290px_minmax(0,1fr)_350px] xl:grid-cols-[320px_minmax(0,1fr)_380px] gap-4 xl:gap-6 items-stretch overflow-y-auto lg:overflow-hidden custom-scroll">
 
         <section class="glass rounded-2xl flex flex-col overflow-hidden min-h-[240px] lg:min-h-0">
@@ -679,90 +528,56 @@
         </section>
     </main>
 
-    <!-- ==========================================
-         VIEW 3: LOCAL PROFILE PANEL
-         ========================================== -->
+    <!-- VIEW 3: PROFILE / STATS PANEL (CLEANED) -->
     <main id="view-profile" class="hidden flex-1 min-h-0 w-full max-w-6xl xl:max-w-[1480px] mx-auto px-3 sm:px-6 xl:px-10 py-3.5 flex flex-col gap-4 overflow-y-auto custom-scroll">
-        <div class="grid grid-cols-1 lg:grid-cols-[350px_1fr] gap-4">
-            <section class="glass rounded-2xl p-5 flex flex-col gap-4">
-                <div class="flex items-center gap-3.5">
-                    <div id="profile-avatar" class="w-14 h-14 rounded-2xl accent-fill font-extrabold text-xl flex items-center justify-center overflow-hidden shrink-0">
-                        GE
-                    </div>
-                    <div class="min-w-0 flex-1">
-                        <label for="input-local-player-name" class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Local Player Name</label>
-                        <input id="input-local-player-name" type="text" maxlength="32" placeholder="Local Player"
-                            class="mt-1 w-full px-3 py-1.5 text-sm font-bold rounded-xl glass-input text-white placeholder-slate-500">
-                    </div>
+        <section class="flex flex-col gap-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="glass rounded-2xl p-4">
+                    <div class="text-[11px] text-slate-400">Standalone Lines</div>
+                    <div id="stat-total-lines" class="text-2xl font-extrabold text-white mt-1">0</div>
                 </div>
-
-                <label class="glass-btn py-2 px-3 rounded-xl text-xs font-semibold text-slate-100 text-center cursor-pointer">
-                    Upload Profile Photo
-                    <input id="input-photo-file" type="file" accept="image/*" class="hidden">
-                </label>
-
-                <div class="border-t border-white/10 pt-3 flex flex-col gap-2">
-                    <div class="flex items-center justify-between text-xs">
-                        <span class="text-slate-400">Storage mode</span>
-                        <span class="font-semibold text-white">Local storage</span>
-                    </div>
-                    <div class="flex items-center justify-between text-xs">
-                        <span class="text-slate-400">Persistence</span>
-                        <span class="font-semibold text-slate-200">Saved in browser</span>
-                    </div>
+                <div class="glass rounded-2xl p-4">
+                    <div class="text-[11px] text-slate-400">Opening Groups</div>
+                    <div id="stat-total-groups" class="text-2xl font-extrabold text-white mt-1">0</div>
                 </div>
-            </section>
-
-            <section class="flex flex-col gap-4">
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div class="glass rounded-2xl p-4">
-                        <div class="text-[11px] text-slate-400">Standalone Lines</div>
-                        <div id="stat-total-lines" class="text-2xl font-extrabold text-white mt-1">0</div>
-                    </div>
-                    <div class="glass rounded-2xl p-4">
-                        <div class="text-[11px] text-slate-400">Opening Groups</div>
-                        <div id="stat-total-groups" class="text-2xl font-extrabold text-white mt-1">0</div>
-                    </div>
-                    <div class="glass rounded-2xl p-4">
-                        <div class="text-[11px] text-slate-400">White / Black</div>
-                        <div id="stat-side-split" class="text-lg font-bold text-white mt-1.5">0 / 0</div>
-                    </div>
-                    <div class="glass rounded-2xl p-4">
-                        <div class="text-[11px] text-slate-400">Line Drill</div>
-                        <div id="stat-drill-status" class="text-lg font-bold text-white mt-1.5">Locked</div>
-                    </div>
+                <div class="glass rounded-2xl p-4">
+                    <div class="text-[11px] text-slate-400">White / Black</div>
+                    <div id="stat-side-split" class="text-lg font-bold text-white mt-1.5">0 / 0</div>
                 </div>
+                <div class="glass rounded-2xl p-4">
+                    <div class="text-[11px] text-slate-400">Line Drill</div>
+                    <div id="stat-drill-status" class="text-lg font-bold text-white mt-1.5">Locked</div>
+                </div>
+            </div>
 
-                <div class="glass rounded-2xl p-5 flex flex-col gap-3">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <div>
-                            <h3 class="text-sm font-bold text-white">Opening Folder Archive (.ZIP)</h3>
-                            <p class="text-xs text-slate-400">Downloads all local openings in a folder with subfolders for every group.</p>
-                        </div>
+            <div class="glass rounded-2xl p-5 flex flex-col gap-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-sm font-bold text-white">Opening Folder Archive (.ZIP)</h3>
+                        <p class="text-xs text-slate-400">Downloads all local openings in a folder with subfolders for every group.</p>
+                    </div>
+                    <div class="flex items-center gap-2 flex-wrap shrink-0">
                         <button id="btn-download-opening-data" type="button" class="px-4 py-2 rounded-full text-xs font-semibold accent-fill cursor-pointer shrink-0">
                             Download Opening Data
                         </button>
                         <button id="btn-reset-default-data" type="button" class="glass-btn px-4 py-2 rounded-full text-xs font-semibold text-rose-300 hover:text-rose-200 cursor-pointer shrink-0">
-                                Reset Default Data
+                            Reset Default Data
                         </button>
                     </div>
-
-                    <div id="profile-groups-breakdown" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 pt-2"></div>
                 </div>
-            </section>
-        </div>
+
+                <div id="profile-groups-breakdown" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 pt-2"></div>
+            </div>
+        </section>
 
         <div id="profile-pawn-slot" class="pt-1"></div>
     </main>
 
-    <!-- Footer -->
     <footer class="shrink-0 py-1.5 px-4 text-center text-[11px] text-slate-500">
         <span class="font-semibold text-slate-300 tracking-wider">G.E.A.R</span> · Chess Repertoire &amp; Lab
     </footer>
 
-    <!-- ==========================================
-         GROUP LINES MODAL (THEMED)
-         ========================================== -->
+    <!-- MODALS -->
     <div id="group-lines-modal" class="fixed inset-0 bg-black/75 backdrop-blur-md hidden items-center justify-center z-50 p-4">
         <div class="glass rounded-2xl p-5 max-w-lg w-full flex flex-col gap-4 max-h-[82dvh]">
             <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
@@ -776,9 +591,6 @@
         </div>
     </div>
 
-    <!-- ==========================================
-         UNSAVED BOARD LINE PROMPT MODAL
-         ========================================== -->
     <div id="unsaved-board-modal" class="fixed inset-0 bg-black/75 backdrop-blur-md hidden items-center justify-center z-50 p-4">
         <div class="glass rounded-2xl p-6 max-w-sm w-full flex flex-col gap-4">
             <div class="flex flex-col gap-1">
@@ -795,9 +607,6 @@
         </div>
     </div>
 
-    <!-- ==========================================
-         MINI-BOARD DRILL & OTHER MODALS
-         ========================================== -->
     <div id="drill-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden items-center justify-center z-50 p-4">
         <div class="glass rounded-2xl p-5 max-w-md w-full flex flex-col items-center gap-3.5 border border-white/15">
             <div class="w-full flex items-center justify-between gap-2">
@@ -881,9 +690,7 @@
             }
         };
 
-        const DEFAULT_GROUPS = [
-            { id: 'grp_sicilian', name: 'Sicilian Defense' }
-        ];
+        const DEFAULT_GROUPS = [{ id: 'grp_sicilian', name: 'Sicilian Defense' }];
 
         const DEFAULT_REPERTOIRE = [
             {
@@ -934,43 +741,80 @@
         const STORAGE_KEY = 'gear_chess_repertoire_v5';
         const GROUPS_KEY = 'gear_chess_groups_v5';
         const NOTES_KEY = 'gear_chess_side_notes_v5';
-        const PROFILE_KEY = 'gear_chess_local_profile_v5';
         const THEME_KEY = 'gear_chess_theme_v5';
         const PIECE_STYLE_KEY = 'gear_chess_piece_style_v5';
         const SOUND_KEY = 'gear_chess_sound_v5';
         const DRILL_UNLOCK_COUNT = 10;
 
+        // Ampliado para respuesta instantánea antes de que Lichess devuelva resultado
         const LOCAL_OPENING_FALLBACK = [
             { moves: ['e4', 'c5', 'Nc3'], name: 'Sicilian Defense: Closed' },
-            { moves: ['e4', 'c5', 'Nf3', 'Nc6', 'd4', 'cxd4', 'Nxd4', 'Nf6', 'Nc3', 'e5'], name: 'Sicilian Defense: Sveshnikov Variation' },
+            { moves: ['e4', 'c5', 'Nf3', 'Nc6', 'd4', 'cxd4', 'Nxd4', 'Nf6', 'Nc3', 'e5'], name: 'Sicilian Defense: Lasker-Pelikan, Sveshnikov Variation' },
             { moves: ['e4', 'c5', 'Nf3', 'Nc6', 'd4', 'cxd4', 'Nxd4', 'g6'], name: 'Sicilian Defense: Accelerated Dragon' },
             { moves: ['e4', 'c5', 'Nf3', 'Nc6', 'd4', 'cxd4', 'Nxd4', 'd6'], name: 'Sicilian Defense: Classical / Najdorf' },
             { moves: ['e4', 'c5', 'Nf3', 'd6', 'd4', 'cxd4', 'Nxd4', 'Nf6', 'Nc3', 'a6'], name: 'Sicilian Defense: Najdorf Variation' },
+            { moves: ['e4', 'c5', 'Nf3', 'd6', 'd4', 'cxd4', 'Nxd4', 'Nf6', 'Nc3', 'g6'], name: 'Sicilian Defense: Dragon Variation' },
             { moves: ['e4', 'c5', 'Nf3', 'e6'], name: 'Sicilian Defense: French / Taimanov' },
+            { moves: ['e4', 'c5', 'c3'], name: 'Sicilian Defense: Alapin Variation' },
             { moves: ['e4', 'c5'], name: 'Sicilian Defense' },
             { moves: ['e4', 'e5', 'Nf3', 'Nc6', 'Bb5', 'a6', 'Ba4', 'Nf6', 'O-O'], name: 'Ruy Lopez: Morphy Defense' },
+            { moves: ['e4', 'e5', 'Nf3', 'Nc6', 'Bb5', 'Nf6'], name: 'Ruy Lopez: Berlin Defense' },
             { moves: ['e4', 'e5', 'Nf3', 'Nc6', 'Bb5'], name: 'Ruy Lopez' },
             { moves: ['e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Bc5'], name: 'Italian Game: Giuoco Piano' },
+            { moves: ['e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Nf6'], name: 'Italian Game: Two Knights Defense' },
             { moves: ['e4', 'e5', 'Nf3', 'Nc6', 'Bc4'], name: 'Italian Game' },
+            { moves: ['e4', 'e5', 'Nf3', 'Nf6'], name: "Petrov's Defense" },
+            { moves: ['e4', 'e5', 'f4'], name: "King's Gambit" },
+            { moves: ['e4', 'e5', 'd4', 'exd4'], name: 'Center Game' },
+            { moves: ['e4', 'e5', 'Nc3'], name: 'Vienna Game' },
+            { moves: ['e4', 'e5', 'Nf3', 'd6'], name: 'Philidor Defense' },
+            { moves: ['e4', 'e5'], name: "King's Pawn Game" },
             { moves: ['e4', 'e6', 'd4', 'd5', 'e5'], name: 'French Defense: Advance Variation' },
             { moves: ['e4', 'e6', 'd4', 'd5', 'Nc3'], name: 'French Defense: Paulsen / Winawer' },
+            { moves: ['e4', 'e6', 'd4', 'd5', 'exd5'], name: 'French Defense: Exchange Variation' },
             { moves: ['e4', 'e6', 'd4', 'd5'], name: 'French Defense' },
+            { moves: ['e4', 'e6'], name: 'French Defense' },
+            { moves: ['e4', 'c6', 'd4', 'd5', 'e5'], name: 'Caro-Kann Defense: Advance Variation' },
+            { moves: ['e4', 'c6', 'd4', 'd5', 'Nc3'], name: 'Caro-Kann Defense: Classical Variation' },
             { moves: ['e4', 'c6', 'd4', 'd5'], name: 'Caro-Kann Defense' },
+            { moves: ['e4', 'c6'], name: 'Caro-Kann Defense' },
+            { moves: ['e4', 'd5'], name: 'Scandinavian Defense' },
+            { moves: ['e4', 'd6'], name: 'Pirc Defense' },
+            { moves: ['e4', 'g6'], name: 'Modern Defense' },
+            { moves: ['e4', 'Nf6'], name: 'Alekhine Defense' },
+            { moves: ['e4'], name: "King's Pawn Opening" },
             { moves: ['d4', 'd5', 'c4', 'e6'], name: "Queen's Gambit Declined" },
             { moves: ['d4', 'd5', 'c4', 'dxc4'], name: "Queen's Gambit Accepted" },
+            { moves: ['d4', 'd5', 'c4', 'c6'], name: 'Slav Defense' },
             { moves: ['d4', 'd5', 'c4'], name: "Queen's Gambit" },
-            { moves: ['d4', 'Nf6', 'c4', 'g6'], name: "King's Indian Defense" },
+            { moves: ['d4', 'Nf6', 'c4', 'g6', 'Nc3', 'Bg7'], name: "King's Indian Defense" },
+            { moves: ['d4', 'Nf6', 'c4', 'g6', 'Nc3', 'd5'], name: 'Grünfeld Defense' },
+            { moves: ['d4', 'Nf6', 'c4', 'g6'], name: "King's Indian / Grünfeld Defense" },
+            { moves: ['d4', 'Nf6', 'c4', 'e6', 'Nc3', 'Bb4'], name: 'Nimzo-Indian Defense' },
+            { moves: ['d4', 'Nf6', 'c4', 'e6', 'Nf3', 'b6'], name: "Queen's Indian Defense" },
             { moves: ['d4', 'Nf6', 'Nf3', 'd5', 'Bf4'], name: 'London System' },
+            { moves: ['d4', 'd5', 'Bf4'], name: 'London System' },
+            { moves: ['d4', 'f5'], name: 'Dutch Defense' },
+            { moves: ['d4', 'Nf6'], name: 'Indian Defense' },
+            { moves: ['d4', 'd5'], name: "Queen's Pawn Game" },
+            { moves: ['d4'], name: "Queen's Pawn Opening" },
             { moves: ['c4'], name: 'English Opening' },
-            { moves: ['Nf3'], name: 'Zukertort Opening' }
+            { moves: ['Nf3'], name: 'Réti / Zukertort Opening' },
+            { moves: ['f4'], name: "Bird's Opening" },
+            { moves: ['b3'], name: 'Nimzo-Larsen Attack' },
+            { moves: ['g3'], name: 'Hungarian / Benko Opening' }
         ];
 
         function normalizeSANForCompare(san) {
             return String(san || '').replace(/0-0-0/g, 'O-O-O').replace(/0-0/g, 'O-O').replace(/[+#!?]+$/g, '').trim();
         }
 
+        function movesSignature(movesArr) {
+            return (movesArr || []).map(normalizeSANForCompare).filter(Boolean).join(' ');
+        }
+
         function detectLocalOpeningName(movesArr) {
-            const slice = (movesArr || []).slice(0, 14).map(normalizeSANForCompare);
+            const slice = (movesArr || []).slice(0, 20).map(normalizeSANForCompare);
             if (!slice.length) return '';
             let best = null;
             for (const entry of LOCAL_OPENING_FALLBACK) {
@@ -981,42 +825,68 @@
             }
             if (best) return best.name;
             const pairs = [];
-            for (let i = 0; i < slice.length; i += 2) {
+            for (let i = 0; i < Math.min(slice.length, 6); i += 2) {
                 pairs.push(slice[i + 1] ? `${i / 2 + 1}.${slice[i]} ${slice[i + 1]}` : `${i / 2 + 1}.${slice[i]}`);
             }
             return `Line (${pairs.join(' ')})`;
         }
 
-        // Combined Lichess (/lichess + /masters) Opening Explorer lookup
+        // Reconocimiento estilo Lichess usando UCI moves en explorer.lichess.ovh
         let lichessAbortController = null;
         let lichessDebounceTimer = null;
+        const lichessOpeningCache = new Map();
 
-        async function fetchSingleExplorerEndpoint(endpoint, playParam, signal) {
-            const url = `https://explorer.lichess.ovh/${endpoint}?play=${playParam}&moves=0&topGames=0&recentGames=0`;
+        async function fetchExplorerByUCI(endpoint, uciStr, signal) {
+            const url = `https://explorer.lichess.ovh/${endpoint}?play=${encodeURIComponent(uciStr)}&moves=0&topGames=0&recentGames=0`;
             const res = await fetch(url, { signal });
             if (!res.ok) return '';
             const data = await res.json();
             return data?.opening?.name ? String(data.opening.name).trim() : '';
         }
 
-        async function queryLichessOpeningExplorer(movesArr) {
-            const cleanMoves = (movesArr || []).map(normalizeSANForCompare).filter(Boolean);
-            if (!cleanMoves.length) return '';
+        async function queryLichessOpeningExplorer(uciMovesArr) {
+            const cleanUCI = (uciMovesArr || []).filter(Boolean);
+            if (!cleanUCI.length) return '';
+
+            const fullKey = cleanUCI.join(',');
+            if (lichessOpeningCache.has(fullKey)) return lichessOpeningCache.get(fullKey);
+
             if (lichessAbortController) lichessAbortController.abort();
             const controller = new AbortController();
             lichessAbortController = controller;
 
-            const playParam = encodeURIComponent(cleanMoves.join(','));
             try {
-                const [lichessName, mastersName] = await Promise.all([
-                    fetchSingleExplorerEndpoint('lichess', playParam, controller.signal),
-                    fetchSingleExplorerEndpoint('masters', playParam, controller.signal)
-                ]);
-                if (controller.signal.aborted) return '';
-                if (lichessName && mastersName) {
-                    return mastersName.length > lichessName.length ? mastersName : lichessName;
+                // Primero busca la secuencia exacta; si es una jugada "random" sin nombre,
+                // retrocede hasta encontrar la última apertura teórica conocida (como Lichess).
+                const maxSteps = Math.min(cleanUCI.length, 4);
+                for (let step = 0; step < maxSteps; step++) {
+                    if (controller.signal.aborted) return '';
+                    const sub = cleanUCI.slice(0, cleanUCI.length - step);
+                    const subKey = sub.join(',');
+
+                    if (lichessOpeningCache.has(subKey)) {
+                        const cached = lichessOpeningCache.get(subKey);
+                        if (cached) return cached;
+                        continue;
+                    }
+
+                    const [lichessName, mastersName] = await Promise.all([
+                        fetchExplorerByUCI('lichess', subKey, controller.signal),
+                        fetchExplorerByUCI('masters', subKey, controller.signal)
+                    ]);
+
+                    if (controller.signal.aborted) return '';
+                    const found = (mastersName && lichessName)
+                        ? (mastersName.length >= lichessName.length ? mastersName : lichessName)
+                        : (lichessName || mastersName || '');
+
+                    lichessOpeningCache.set(subKey, found);
+                    if (found) {
+                        lichessOpeningCache.set(fullKey, found);
+                        return found;
+                    }
                 }
-                return lichessName || mastersName || '';
+                return '';
             } catch {
                 return '';
             }
@@ -1032,9 +902,9 @@
         }
 
         /* ==========================================
-         * 2. SOUND ENGINE
+         * 2. SOUND ENGINE (VOLUMEN AL MÁXIMO + LIMITER)
          * ========================================== */
-        let audioCtx = null, masterGainNode = null;
+        let audioCtx = null, masterGainNode = null, compressorNode = null;
         let soundEnabled = localStorage.getItem(SOUND_KEY) !== 'false';
 
         function ensureAudioContext() {
@@ -1043,46 +913,63 @@
             if (!Ctx) return null;
             if (!audioCtx) {
                 audioCtx = new Ctx();
+                compressorNode = audioCtx.createDynamicsCompressor();
+                compressorNode.threshold.setValueAtTime(-6, audioCtx.currentTime);
+                compressorNode.knee.setValueAtTime(12, audioCtx.currentTime);
+                compressorNode.ratio.setValueAtTime(12, audioCtx.currentTime);
+                compressorNode.attack.setValueAtTime(0.002, audioCtx.currentTime);
+                compressorNode.release.setValueAtTime(0.12, audioCtx.currentTime);
+
                 masterGainNode = audioCtx.createGain();
-                masterGainNode.gain.setValueAtTime(1.0, audioCtx.currentTime);
-                masterGainNode.connect(audioCtx.destination);
+                masterGainNode.gain.setValueAtTime(3.2, audioCtx.currentTime); // Máxima potencia controlada
+
+                masterGainNode.connect(compressorNode);
+                compressorNode.connect(audioCtx.destination);
             }
             if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
             return audioCtx;
         }
 
-        function triggerWoodBlock(ctx, { freq = 175, endFreq = 68, duration = 0.08, gainPeak = 1.0, delay = 0, q = 7.5 }) {
+        function triggerWoodBlock(ctx, { freq = 185, endFreq = 68, duration = 0.085, gainPeak = 1.0, delay = 0, q = 4.5, type = 'triangle' }) {
             const now = ctx.currentTime + delay;
             const osc = ctx.createOscillator();
-            osc.type = 'triangle';
+            osc.type = type;
             osc.frequency.setValueAtTime(freq, now);
             osc.frequency.exponentialRampToValueAtTime(Math.max(36, endFreq), now + duration);
+
             const filter = ctx.createBiquadFilter();
             filter.type = 'bandpass';
-            filter.frequency.setValueAtTime(freq * 1.4, now);
+            filter.frequency.setValueAtTime(freq * 1.35, now);
             filter.Q.setValueAtTime(q, now);
+
             const gain = ctx.createGain();
             gain.gain.setValueAtTime(0.001, now);
-            gain.gain.linearRampToValueAtTime(gainPeak, now + 0.003);
+            gain.gain.linearRampToValueAtTime(gainPeak, now + 0.002);
             gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-            osc.connect(filter); filter.connect(gain); gain.connect(masterGainNode);
-            osc.start(now); osc.stop(now + duration + 0.015);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(masterGainNode);
+            osc.start(now);
+            osc.stop(now + duration + 0.02);
         }
 
         function playChessSound(eventType) {
             const ctx = ensureAudioContext();
             if (!ctx) return;
             if (eventType === 'capture') {
-                triggerWoodBlock(ctx, { freq: 245, endFreq: 62, duration: 0.095, gainPeak: 1.0, q: 7.0 });
-                triggerWoodBlock(ctx, { freq: 140, endFreq: 55, duration: 0.11, gainPeak: 1.0, delay: 0.012, q: 5.5 });
+                triggerWoodBlock(ctx, { freq: 270, endFreq: 58, duration: 0.11, gainPeak: 1.0, q: 3.5 });
+                triggerWoodBlock(ctx, { freq: 145, endFreq: 48, duration: 0.13, gainPeak: 1.0, delay: 0.012, q: 3.0, type: 'sawtooth' });
             } else if (eventType === 'castle') {
-                triggerWoodBlock(ctx, { freq: 185, endFreq: 78, duration: 0.065, gainPeak: 1.0, delay: 0 });
-                triggerWoodBlock(ctx, { freq: 225, endFreq: 92, duration: 0.075, gainPeak: 1.0, delay: 0.075 });
+                triggerWoodBlock(ctx, { freq: 195, endFreq: 76, duration: 0.08, gainPeak: 1.0, delay: 0, q: 4.0 });
+                triggerWoodBlock(ctx, { freq: 240, endFreq: 88, duration: 0.09, gainPeak: 1.0, delay: 0.085, q: 4.0 });
             } else if (eventType === 'check') {
-                triggerWoodBlock(ctx, { freq: 205, endFreq: 76, duration: 0.075, gainPeak: 1.0 });
-                triggerWoodBlock(ctx, { freq: 620, endFreq: 460, duration: 0.13, gainPeak: 1.0, delay: 0.045 });
+                triggerWoodBlock(ctx, { freq: 215, endFreq: 72, duration: 0.085, gainPeak: 1.0, q: 4.0 });
+                triggerWoodBlock(ctx, { freq: 720, endFreq: 510, duration: 0.18, gainPeak: 1.0, delay: 0.04, q: 3.2, type: 'sawtooth' });
+                triggerWoodBlock(ctx, { freq: 1080, endFreq: 760, duration: 0.14, gainPeak: 0.85, delay: 0.045, q: 4.5, type: 'triangle' });
             } else {
-                triggerWoodBlock(ctx, { freq: 185, endFreq: 72, duration: 0.075, gainPeak: 1.0, q: 6.5 });
+                triggerWoodBlock(ctx, { freq: 195, endFreq: 70, duration: 0.085, gainPeak: 1.0, q: 4.2 });
+                triggerWoodBlock(ctx, { freq: 390, endFreq: 140, duration: 0.045, gainPeak: 0.55, q: 5.0 });
             }
         }
 
@@ -1148,7 +1035,7 @@
         }
 
         function downloadOpeningDataZip() {
-            const rootUser = sanitizePathPart(localProfile.name || 'Local_Player');
+            const rootUser = 'GEAR_Openings';
             const files = [];
             repertoire.filter(op => !op.groupId).forEach((op, idx) => {
                 files.push({
@@ -1173,23 +1060,13 @@
             const blob = createZipBlob(files);
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
-            a.href = url; a.download = `${rootUser}_openings.zip`;
+            a.href = url; a.download = `${rootUser}.zip`;
             a.click(); URL.revokeObjectURL(url);
-            showToast(`Downloaded ${rootUser}_openings.zip`);
+            showToast(`Downloaded ${rootUser}.zip`);
         }
 
         function resetAllLocalDataToDefault() {
-            [
-                STORAGE_KEY,
-                GROUPS_KEY,
-                NOTES_KEY,
-                PROFILE_KEY,
-                THEME_KEY,
-                PIECE_STYLE_KEY,
-                SOUND_KEY
-            ].forEach(key => localStorage.removeItem(key));
-
-            localProfile = { name: 'Local Player', avatarDataUrl: '' };
+            [STORAGE_KEY, GROUPS_KEY, NOTES_KEY, THEME_KEY, PIECE_STYLE_KEY, SOUND_KEY].forEach(key => localStorage.removeItem(key));
             sideNotes = { general: '', w: '', b: '' };
             activeNoteTab = 'general';
             activeFilter = 'all';
@@ -1209,7 +1086,6 @@
             loadLocalRepertoire();
             syncGroupSelectOptions();
             applyAppearanceSettings();
-            syncLocalProfileUI();
             renderSideNotesUI();
             initGame();
             renderProfile();
@@ -1218,17 +1094,17 @@
 
         document.getElementById('btn-reset-default-data').onclick = () => {
             openConfirmDelete(
-                'Delete all saved lines, groups, notes, and profile data, restoring only the default app data?',
+                'Delete all saved lines, groups, and notes, restoring only the default app data?',
                 resetAllLocalDataToDefault
             );
         };
 
         /* ==========================================
-         * 4. STATE & LOCAL PROFILE
+         * 4. STATE & APPEARANCE
          * ========================================== */
         let board = [], turn = 'w', selectedSquare = null, validMoves = [];
         let castlingRights = { wK: true, wQ: true, bK: true, bQ: true };
-        let enPassantTarget = null, lastMove = null, moveHistory = [], snapshots = [], currentPly = 0;
+        let enPassantTarget = null, lastMove = null, moveHistory = [], uciHistory = [], snapshots = [], currentPly = 0;
         let capturedPieces = { w: [], b: [] }, isFlipped = false, gameOver = false, pendingPromotion = null;
         let halfmoveClock = 0, fullmoveNumber = 1;
 
@@ -1239,47 +1115,10 @@
         let activeFilter = 'all', searchQuery = '';
         let dragState = null, drillDragState = null, pendingDeleteAction = null;
         let pendingViewAfterBoardPrompt = null;
-
-        let localProfile = { name: 'Local Player', avatarDataUrl: '' };
+        let lastSavedSignature = '';
 
         let currentTheme = localStorage.getItem(THEME_KEY) || 'aurora';
         let currentPieceStyle = localStorage.getItem(PIECE_STYLE_KEY) || 'classic';
-
-        function loadLocalProfile() {
-            try {
-                localProfile = {
-                    name: 'Local Player',
-                    avatarDataUrl: '',
-                    ...JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}')
-                };
-            } catch {
-                localProfile = { name: 'Local Player', avatarDataUrl: '' };
-            }
-            syncLocalProfileUI();
-        }
-
-        function saveLocalProfile() {
-            localStorage.setItem(PROFILE_KEY, JSON.stringify(localProfile));
-            syncLocalProfileUI();
-        }
-
-        function syncLocalProfileUI() {
-            const cleanName = (localProfile.name || '').trim() || 'Local Player';
-            const caption = document.getElementById('repertoire-session-caption');
-            const avatarEl = document.getElementById('profile-avatar');
-            const nameInputEl = document.getElementById('input-local-player-name');
-
-            caption.textContent = `G.E.A.R · ${cleanName}`;
-            if (nameInputEl && document.activeElement !== nameInputEl) {
-                nameInputEl.value = localProfile.name || '';
-            }
-
-            if (localProfile.avatarDataUrl) {
-                avatarEl.innerHTML = `<img src="${escapeHTML(localProfile.avatarDataUrl)}" alt="Avatar" class="w-full h-full object-cover">`;
-            } else {
-                avatarEl.textContent = cleanName.slice(0, 2).toUpperCase();
-            }
-        }
 
         function applyAppearanceSettings() {
             document.body.dataset.theme = currentTheme;
@@ -1377,7 +1216,6 @@
 
         const repertoireForm = document.getElementById('repertoire-form');
         const opNameInputEl = document.getElementById('op-name');
-        const nameModeBadgeEl = document.getElementById('name-mode-badge');
         const opGroupSelectEl = document.getElementById('op-group-select');
         const repertoireContainerEl = document.getElementById('repertoire-container');
 
@@ -1398,9 +1236,7 @@
             drillPawnSlotEl.appendChild(miniPawnIconTpl.content.firstElementChild.cloneNode(true));
         }
 
-        function createLoopingPawnElement() {
-            return loopingPawnTpl.content.firstElementChild.cloneNode(true);
-        }
+        function createLoopingPawnElement() { return loopingPawnTpl.content.firstElementChild.cloneNode(true); }
 
         function mountProfilePawn() {
             const slot = document.getElementById('profile-pawn-slot');
@@ -1416,25 +1252,41 @@
             gearIconEl.style.transform = nextOpen ? 'rotate(45deg)' : 'rotate(0deg)';
         }
 
-        btnGearToggleEl.addEventListener('click', (e) => {
-            e.stopPropagation();
-            toggleGearDropdown();
+        btnGearToggleEl.addEventListener('click', (e) => { e.stopPropagation(); toggleGearDropdown(); });
+        document.addEventListener('click', (e) => {
+            if (!document.getElementById('gear-menu-wrapper').contains(e.target)) toggleGearDropdown(false);
         });
 
-        document.addEventListener('click', (e) => {
-            if (!document.getElementById('gear-menu-wrapper').contains(e.target)) {
-                toggleGearDropdown(false);
+        // Verifica si la línea actual ya existe en el repertorio (por movimientos exactos o nombre repetido)
+        function isCurrentLineAlreadySaved() {
+            const currentMoves = moveHistory.slice(0, currentPly);
+            const currentSig = movesSignature(currentMoves);
+            if (!currentSig) return true;
+            if (currentSig === lastSavedSignature) return true;
+
+            const currentName = (opNameInputEl.value || '').trim().toLowerCase();
+            return repertoire.some(op => {
+                if (movesSignature(op.moves) === currentSig) return true;
+                if (currentName && !opNameInputEl.dataset.autoGenerated && op.name.trim().toLowerCase() === currentName) return true;
+                return false;
+            });
+        }
+
+        function hasUnsavedMovesOnBoard() {
+            return activeView === 'board' && currentPly >= 2 && !isCurrentLineAlreadySaved();
+        }
+
+        // Advertencia al cerrar la ventana si hay cambios sin guardar
+        window.addEventListener('beforeunload', (e) => {
+            if (hasUnsavedMovesOnBoard()) {
+                e.preventDefault();
+                e.returnValue = '';
             }
         });
 
-        // At least 1 White move + 1 Black move = currentPly >= 2
-        function hasCompletedMoveOnBoard() {
-            return activeView === 'board' && currentPly >= 2;
-        }
-
         function requestViewSwitch(targetView) {
             if (targetView === activeView) return;
-            if (hasCompletedMoveOnBoard()) {
+            if (hasUnsavedMovesOnBoard()) {
                 pendingViewAfterBoardPrompt = targetView;
                 const m = document.getElementById('unsaved-board-modal');
                 m.classList.remove('hidden'); m.classList.add('flex');
@@ -1468,10 +1320,7 @@
             });
         }
 
-        brandHomeLinkEl.addEventListener('click', (e) => {
-            e.preventDefault();
-            requestViewSwitch('repertoire');
-        });
+        brandHomeLinkEl.addEventListener('click', (e) => { e.preventDefault(); requestViewSwitch('repertoire'); });
 
         function showToast(msg) {
             toastEl.textContent = msg;
@@ -1481,11 +1330,7 @@
         }
 
         function escapeHTML(str) {
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
         }
 
         function cloneBoard(b) { return b.map(row => row.map(cell => cell ? { ...cell } : null)); }
@@ -1521,11 +1366,7 @@
             try { sideNotes = { general: '', w: '', b: '', ...JSON.parse(localStorage.getItem(NOTES_KEY) || '{}') }; } catch {}
             renderSideNotesUI();
         }
-
-        function saveSideNotes() {
-            localStorage.setItem(NOTES_KEY, JSON.stringify(sideNotes));
-        }
-
+        function saveSideNotes() { localStorage.setItem(NOTES_KEY, JSON.stringify(sideNotes)); }
         function renderSideNotesUI() {
             noteTabButtons.forEach(btn => {
                 const active = btn.dataset.noteTab === activeNoteTab;
@@ -1538,21 +1379,13 @@
                 : activeNoteTab === 'w' ? 'White Side Ideas' : 'Black Side Ideas';
             sideNotesTextareaEl.value = sideNotes[activeNoteTab] || '';
         }
-
         noteTabButtons.forEach(btn => {
-            btn.addEventListener('click', () => {
-                activeNoteTab = btn.dataset.noteTab;
-                renderSideNotesUI();
-            });
+            btn.addEventListener('click', () => { activeNoteTab = btn.dataset.noteTab; renderSideNotesUI(); });
         });
-
-        sideNotesTextareaEl.addEventListener('input', (e) => {
-            sideNotes[activeNoteTab] = e.target.value;
-            saveSideNotes();
-        });
+        sideNotesTextareaEl.addEventListener('input', (e) => { sideNotes[activeNoteTab] = e.target.value; saveSideNotes(); });
 
         /* ==========================================
-         * 8. CHESS ENGINE & AUTOMATIC OPENING RECOGNITION
+         * 8. CHESS ENGINE & LICHESS-LIKE RECOGNITION
          * ========================================== */
         let liveOpeningName = '';
         let openingLookupSeq = 0;
@@ -1562,6 +1395,7 @@
             clearTimeout(lichessDebounceTimer);
             const seq = ++openingLookupSeq;
             const activeMoves = moveHistory.slice(0, currentPly);
+            const activeUCI = uciHistory.slice(0, currentPly);
 
             if (!activeMoves.length) {
                 if (lichessAbortController) lichessAbortController.abort();
@@ -1578,19 +1412,18 @@
                 opNameInputEl.dataset.autoGenerated = 'true';
             }
 
-            const localGuess = detectLocalOpeningName(activeMoves);
-            liveOpeningName = localGuess;
-
+            // 1. Respuesta local instantánea
+            liveOpeningName = detectLocalOpeningName(activeMoves);
             if (!userCustomOpeningName) {
                 opNameInputEl.value = liveOpeningName;
                 opNameInputEl.dataset.autoGenerated = 'true';
             }
             renderStatusAndPlayers();
 
+            // 2. Consulta precisa a Lichess Explorer usando UCI
             lichessDebounceTimer = setTimeout(async () => {
-                const explorerName = await queryLichessOpeningExplorer(activeMoves);
+                const explorerName = await queryLichessOpeningExplorer(activeUCI);
                 if (seq !== openingLookupSeq) return;
-
                 if (explorerName) {
                     liveOpeningName = explorerName;
                     if (!userCustomOpeningName) {
@@ -1599,7 +1432,7 @@
                     }
                     renderStatusAndPlayers();
                 }
-            }, 140);
+            }, 120);
         }
 
         function makeSnapshot() {
@@ -1637,13 +1470,14 @@
             ];
             turn = 'w'; selectedSquare = null; validMoves = [];
             castlingRights = { wK: true, wQ: true, bK: true, bQ: true };
-            enPassantTarget = null; lastMove = null; moveHistory = [];
+            enPassantTarget = null; lastMove = null; moveHistory = []; uciHistory = [];
             capturedPieces = { w: [], b: [] }; gameOver = false; pendingPromotion = null;
             halfmoveClock = 0; fullmoveNumber = 1;
             snapshots = [makeSnapshot()]; currentPly = 0;
             promotionModal.classList.add('hidden'); promotionModal.classList.remove('flex');
             liveOpeningName = '';
             userCustomOpeningName = false;
+            lastSavedSignature = '';
             opNameInputEl.value = '';
             opNameInputEl.dataset.autoGenerated = 'true';
             renderAll();
@@ -1798,11 +1632,13 @@
             if (currentPly < snapshots.length - 1) {
                 snapshots = snapshots.slice(0, currentPly + 1);
                 moveHistory = moveHistory.slice(0, currentPly);
+                uciHistory = uciHistory.slice(0, currentPly);
             }
             const piece = board[from.r][from.c];
             const opp = turn === 'w' ? 'b' : 'w';
             const isCaptureMove = Boolean(move.isCapture || move.isEnPassant || board[to.r][to.c]);
             let san = buildSAN(from, to, move, promoType);
+            const uci = `${FILES[from.c]}${RANKS[from.r]}${FILES[to.c]}${RANKS[to.r]}${promoType || ''}`;
 
             if (move.isEnPassant) {
                 const capR = turn === 'w' ? to.r + 1 : to.r - 1;
@@ -1835,6 +1671,7 @@
             else if (isCaptureMove) soundEvent = 'capture';
 
             moveHistory.push(san);
+            uciHistory.push(uci);
             snapshots.push(makeSnapshot());
             currentPly = snapshots.length - 1;
             selectedSquare = null; validMoves = [];
@@ -1892,6 +1729,7 @@
             if (currentPly === 0 || pendingPromotion) return;
             snapshots = snapshots.slice(0, currentPly);
             moveHistory = moveHistory.slice(0, currentPly - 1);
+            uciHistory = uciHistory.slice(0, currentPly - 1);
             currentPly--;
             applySnapshot(snapshots[currentPly]);
             renderAll();
@@ -1937,8 +1775,7 @@
                 const rect = sqEl.getBoundingClientRect();
                 const floating = document.createElement('div');
                 floating.className = 'dragging-piece';
-                floating.style.width = `${rect.width * 0.9}px`;
-                floating.style.height = `${rect.height * 0.9}px`;
+                floating.style.width = `${rect.width * 0.9}px`; floating.style.height = `${rect.height * 0.9}px`;
                 floating.style.left = `${e.clientX}px`; floating.style.top = `${e.clientY}px`;
                 floating.innerHTML = PIECE_SVGS[clicked.c][clicked.t];
                 document.body.appendChild(floating);
@@ -1954,8 +1791,7 @@
         function handleGlobalPointerMove(e) {
             if (!dragState) return;
             if (!dragState.hasMoved && Math.hypot(e.clientX - dragState.startX, e.clientY - dragState.startY) > 4) dragState.hasMoved = true;
-            dragState.floatingEl.style.left = `${e.clientX}px`;
-            dragState.floatingEl.style.top = `${e.clientY}px`;
+            dragState.floatingEl.style.left = `${e.clientX}px`; dragState.floatingEl.style.top = `${e.clientY}px`;
             const hoverSq = getSquareFromPoint(e.clientX, e.clientY, boardEl, isFlipped);
             if (dragState.lastHoverSq) {
                 boardEl.querySelector(`[data-r="${dragState.lastHoverSq.r}"][data-c="${dragState.lastHoverSq.c}"]`)?.classList.remove('drag-over');
@@ -2254,9 +2090,7 @@
             updateDrillUnlockUI();
         }
 
-        function saveGroupsToStorage() {
-            localStorage.setItem(GROUPS_KEY, JSON.stringify(groups));
-        }
+        function saveGroupsToStorage() { localStorage.setItem(GROUPS_KEY, JSON.stringify(groups)); }
 
         function updateRepertoireBadge() {
             const standaloneCount = repertoire.filter(o => !o.groupId).length;
@@ -2266,15 +2100,27 @@
         function saveCurrentBoardLineToRepertoire() {
             const movesToSave = moveHistory.slice(0, currentPly);
             if (!movesToSave.length) return false;
+
+            const sig = movesSignature(movesToSave);
             const name = opNameInputEl.value.trim() || liveOpeningName || detectLocalOpeningName(movesToSave) || 'Custom Opening';
+
+            // Evita duplicar por movimientos o por nombre exacto
+            const alreadyExists = repertoire.some(op =>
+                movesSignature(op.moves) === sig ||
+                op.name.trim().toLowerCase() === name.toLowerCase()
+            );
+
+            if (alreadyExists) {
+                lastSavedSignature = sig;
+                showToast('This line is already saved');
+                return false;
+            }
+
             const side = isFlipped ? 'b' : 'w';
             const groupId = opGroupSelectEl.value || '';
             repertoire.unshift({ id: Date.now().toString(), name, side, groupId, moves: movesToSave });
             saveRepertoireToStorage();
-            userCustomOpeningName = false;
-            opNameInputEl.dataset.autoGenerated = 'true';
-            liveOpeningName = '';
-            opNameInputEl.value = '';
+            lastSavedSignature = sig;
             renderSuggestions();
             return true;
         }
@@ -2285,6 +2131,7 @@
             opNameInputEl.value = op.name;
             userCustomOpeningName = true;
             opNameInputEl.dataset.autoGenerated = 'false';
+            lastSavedSignature = movesSignature(op.moves);
             isFlipped = (op.side === 'b');
             performViewSwitch('board');
             showToast(`Loaded: ${op.name}`);
@@ -2446,7 +2293,6 @@
         }
 
         function renderProfile() {
-            syncLocalProfileUI();
             const standaloneCount = repertoire.filter(o => !o.groupId).length;
             const wCount = repertoire.filter(o => o.side === 'w').length;
             const bCount = repertoire.filter(o => o.side === 'b').length;
@@ -2657,29 +2503,11 @@
             pendingViewAfterBoardPrompt = null;
             const m = document.getElementById('unsaved-board-modal');
             m.classList.add('hidden'); m.classList.remove('flex');
-            saveCurrentBoardLineToRepertoire();
+            const saved = saveCurrentBoardLineToRepertoire();
             initGame();
             performViewSwitch(dest);
-            showToast('Line saved');
+            if (saved) showToast('Line saved');
         };
-
-        document.getElementById('input-local-player-name').addEventListener('input', (e) => {
-            localProfile.name = e.target.value;
-            saveLocalProfile();
-        });
-
-        document.getElementById('input-photo-file').addEventListener('change', (e) => {
-            const file = e.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-                localProfile.avatarDataUrl = String(reader.result || '');
-                saveLocalProfile();
-                showToast('Profile photo updated');
-            };
-            reader.readAsDataURL(file);
-            e.target.value = '';
-        });
 
         document.getElementById('btn-download-opening-data').onclick = downloadOpeningDataZip;
 
@@ -2704,10 +2532,7 @@
             performViewSwitch('board');
         };
 
-        searchInputEl.oninput = (e) => {
-            searchQuery = e.target.value;
-            renderRepertoire();
-        };
+        searchInputEl.oninput = (e) => { searchQuery = e.target.value; renderRepertoire(); };
 
         btnUndo.onclick = undoMove;
         btnFlip.onclick = () => { isFlipped = !isFlipped; renderAll(); };
@@ -2730,10 +2555,10 @@
         repertoireForm.onsubmit = (e) => {
             e.preventDefault();
             if (!moveHistory.slice(0, currentPly).length) { showToast('Play at least one move'); return; }
-            saveCurrentBoardLineToRepertoire();
+            const saved = saveCurrentBoardLineToRepertoire();
             renderRepertoire();
             renderProfile();
-            showToast('Line saved');
+            if (saved) showToast('Line saved');
         };
 
         document.querySelectorAll('.filter-btn').forEach(btn => {
@@ -2747,8 +2572,7 @@
             };
         });
 
-        // Startup sequence: Load Local Storage -> Repertoire -> Splash
-        loadLocalProfile();
+        // Startup sequence
         applyAppearanceSettings();
         loadSideNotes();
         loadLocalRepertoire();
